@@ -5,10 +5,11 @@ cheap local activity heartbeats, and safe auto-remediation adapters.
 
 中文简介：面向 AI 编程智能体额度（credits / tokens）的守卫框架。用「余额采样 + 本地活动心跳 + 燃烧率反馈」动态决定下一次探测间隔（指数退避、上下限保护），在额度跌破阈值前触发自动补救（如提交追加额度申请），并保持凭据安全边界。
 
-> Status: **v0.1 reference design + controller**. The controller, activity hook,
-> tests, and adapter contract are usable today; the adaptive scheduler re-arming
-> and wake-on-event bridge are open work. Contributions and burn-trace data are
-> very welcome — see [Open problems](#open-problems).
+> Status: **v0.1 reference design + controller, running in production** (one
+> operator, Qoder CN + university portal). The controller, activity hook,
+> tests, adapter contract, and schedule re-arming loop are usable today;
+> wake-on-event bridging and policy calibration are open work. Contributions and
+> burn-trace data are very welcome — see [Open problems](#open-problems).
 
 ## The problem in one minute
 

@@ -91,8 +91,28 @@ in production:
 
 ## Scheduler integration
 
-Today the controller emits `nextIntervalMin`; the host automation updates its
-own schedule (for Qoder automations, `qoder_cron update` with a new `everyMs`),
-keeping the existing fixed schedule as a fallback if the update fails. This
-feedback re-arming loop is the piece most worth hardening (see
-`docs/problem.md` §5.2).
+At the end of every guard run (whatever the outcome), the automation runs the
+controller and re-arms its own schedule:
+
+```
+plan = planFromState(state, { activityFile })       // reads event heartbeats
+state.scheduler = { mode, nextIntervalMin, rateCreditsPerMin, computedAt }
+// host automation: update recurring schedule
+//   kind=every, everyMs = nextIntervalMin * 60000, anchorAt = now + interval
+```
+
+Design notes from production use (Qoder CN automations + `settings.json`
+lifecycle hooks):
+
+- The recurring schedule keeps firing even if a re-arm call fails, so the
+  previous interval is the fallback — the automation never goes silent.
+- Setting `anchorAt = now + interval` makes the next run land exactly after the
+  computed interval rather than at the next phase of an old anchor.
+- Hooks (`SessionStart`, `UserPromptSubmit`, `PostToolUse`, `Stop`) are wired
+  with `async: true` and a ~10s timeout; runs are fail-open (exit 0) so they
+  never block a host session. Observed payload fields (`session`/`session_id`,
+  `model`/`model_name`, `hook_event_name`) are normalized in
+  `src/activity.js`.
+- Wake-on-event (shortening an already-sleeping schedule when a prompt arrives)
+  is still open: currently a fresh heartbeat only affects the next interval
+  computed at the next run.

@@ -43,6 +43,22 @@ If one is not logged in:
    click login/submit buttons on a page that has a password field, even if the
    browser autofilled it.
 
+## Deployment notes (as run in production)
+
+- **Ledger**: `state.json` in the automation working directory; `schedule-next.mjs`
+  imports `planFromState` from this repo plus `activity.jsonl` and writes
+  `state.scheduler` at the end of every run.
+- **Activity heartbeat**: `hooks/heartbeat.js` is wired to `SessionStart`,
+  `UserPromptSubmit`, `PostToolUse`, `Stop` in the host app's `settings.json`
+  (`async: true`, timeout 10s). Verified: events arrive with `session` and
+  `model` fields (e.g. `DeepSeek-Flash`) and flip the controller to `active`.
+- **Re-arming**: the automation calls its scheduler update with
+  `everyMs = intervalMin * 60000` and `anchorAt = next run time`; if that call
+  fails the previous interval stays in place as fallback.
+- **Single-turn budget**: probing backoff (`120s -> 240s -> 480s`, max 3) keeps
+  a run under ~15 minutes worst case; typical approval is detected on the first
+  probe.
+
 ## Why the ledger and prompt are not in this repo
 
 A real `state.json` contains account usage traces and a personal justification
