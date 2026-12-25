@@ -1,0 +1,21 @@
+{
+  "name": "quota-guard",
+  "version": "0.1.0",
+  "description": "Adaptive budget watchdog for agentic AI quotas: burn-rate-aware scheduling, local activity heartbeats, and safe auto-remediation adapters.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "files": [
+    "src",
+    "hooks",
+    "adapters",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ]
+}

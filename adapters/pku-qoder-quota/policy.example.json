@@ -1,0 +1,30 @@
+{
+  "thresholdRemainingCredits": 1000,
+  "safetyReserveCredits": 1000,
+  "controller": {
+    "minIntervalMin": 15,
+    "maxIntervalActiveMin": 30,
+    "maxIntervalIdleMin": 90,
+    "idleAfterMin": 8,
+    "minRateCreditsPerMin": 0.5,
+    "emaAlpha": 0.5,
+    "burstFactor": 1.5,
+    "sessionBurstThreshold": 2,
+    "heavyModels": []
+  },
+  "polling": {
+    "initialWaitSec": 120,
+    "backoffFactor": 2,
+    "maxProbes": 3
+  },
+  "gates": {
+    "cooldownAfterSubmitMin": 10,
+    "skipIfInFlight": true,
+    "sevenDayRuleWhenUnapproved": true
+  },
+  "safety": {
+    "requireNoCredentialFields": true,
+    "backgroundOnly": true,
+    "maxAuthRecoverySteps": 2
+  }
+}

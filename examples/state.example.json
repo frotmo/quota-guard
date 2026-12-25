@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "thresholdRemainingCredits": 1000,
+  "reasonTemplate": "<human-written justification submitted with a quota request>",
+  "scheduler": {
+    "mode": "idle",
+    "nextIntervalMin": 25,
+    "rateCreditsPerMin": null,
+    "computedAt": null
+  },
+  "lastSubmission": null,
+  "history": [
+    {
+      "time": "2026-01-01T00:00:00Z",
+      "quotaUsed": 3000,
+      "quotaTotal": 3000,
+      "remainingCredits": 0,
+      "resourcePackUsed": 4000,
+      "resourcePackTotal": 6000,
+      "effectiveRemainingCredits": 2000,
+      "action": "none",
+      "note": "example snapshot: 0 seat + 2000 pack remaining"
+    },
+    {
+      "time": "2026-01-01T00:25:00Z",
+      "quotaUsed": 3000,
+      "quotaTotal": 3000,
+      "remainingCredits": 0,
+      "resourcePackUsed": 4500,
+      "resourcePackTotal": 6000,
+      "effectiveRemainingCredits": 1500,
+      "action": "none",
+      "note": "example snapshot: burned 500 credits in 25 min (20/min)"
+    }
+  ]
+}

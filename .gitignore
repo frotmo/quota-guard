@@ -1,0 +1,8 @@
+node_modules/
+*.log
+activity.jsonl
+examples/activity.example.jsonl
+state.json
+state.local.json
+.DS_Store
+Thumbs.db
